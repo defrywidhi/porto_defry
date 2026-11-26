@@ -163,7 +163,7 @@ export type Project = {
 ## 8. Tahapan Pengerjaan (Roadmap)
 
 - [x] **Tahap 1 — Inisialisasi Proyek:** Setup Next.js (App Router), TypeScript, Tailwind CSS, dan Framer Motion.
-- [ ] **Tahap 2 — Fondasi i18n & Layout:** Routing `/id` dan `/en`, kamus teks multibahasa, Navbar, Footer, dan konfigurasi SEO dasar.
+- [x] **Tahap 2 — Fondasi i18n & Layout:** Routing `/id` dan `/en`, kamus teks multibahasa, Navbar, Footer, dan konfigurasi SEO dasar.
 - [ ] **Tahap 3 — Data & Konten:** Pembuatan struktur `src/data/projects.ts`, profil, dan integrasi fetch GitHub API (ISR).
 - [ ] **Tahap 4 — Implementasi UI & Animasi:** Membangun seluruh section halaman utama dan halaman detail proyek dengan animasi ringan.
 - [ ] **Tahap 5 — Optimasi & Deployment:** Audit performa (Lighthouse), pengecekan SEO/Open Graph, dan deploy ke Vercel.
