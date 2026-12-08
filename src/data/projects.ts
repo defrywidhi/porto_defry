@@ -13,7 +13,7 @@ export type Project = {
   techStack: string[];
   thumbnail?: string;
   demoUrl?: string;
-  githubUrl: string;
+  githubUrl?: string;
   year: string;
   featured: boolean;
   caseStudy: {
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     },
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     demoUrl: "https://defry.vercel.app",
-    githubUrl: "https://github.com/defrywidhi",
+    githubUrl: "https://github.com/defrywidhi/porto_defry",
     year: "2026",
     featured: true,
     caseStudy: {
@@ -83,7 +83,6 @@ export const projects: Project[] = [
       en: "Frontend Developer",
     },
     techStack: ["React", "TypeScript", "Tailwind CSS", "REST API"],
-    githubUrl: "https://github.com/defrywidhi",
     year: "2025",
     featured: true,
     caseStudy: {
@@ -125,7 +124,7 @@ export const projects: Project[] = [
       en: "Fullstack Developer",
     },
     techStack: ["Next.js", "Node.js", "PostgreSQL", "Tailwind CSS"],
-    githubUrl: "https://github.com/defrywidhi",
+    githubUrl: "https://github.com/defrywidhi/ProjectMagang-SistemInventarisIT",
     year: "2025",
     featured: true,
     caseStudy: {

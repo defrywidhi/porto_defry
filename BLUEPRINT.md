@@ -166,4 +166,4 @@ export type Project = {
 - [x] **Tahap 2 — Fondasi i18n & Layout:** Routing `/id` dan `/en`, kamus teks multibahasa, Navbar, Footer, dan konfigurasi SEO dasar.
 - [x] **Tahap 3 — Data & Konten:** Pembuatan struktur `src/data/projects.ts`, profil, dan integrasi fetch GitHub API (ISR).
 - [x] **Tahap 4 — Implementasi UI & Animasi:** Membangun seluruh section halaman utama dan halaman detail proyek dengan animasi ringan.
-- [ ] **Tahap 5 — Optimasi & Deployment:** Audit performa (Lighthouse), pengecekan SEO/Open Graph, dan deploy ke Vercel.
+- [x] **Tahap 5 — Optimasi & Deployment:** Audit performa (Lighthouse), pengecekan SEO/Open Graph, dan deploy ke Vercel.

@@ -8,10 +8,18 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import type { Project, ProjectCategory } from "@/data/projects";
 import { FadeIn } from "@/components/FadeIn";
 
+type RepoMeta = {
+  stars: number;
+  forks: number;
+  language: string | null;
+  updatedAt: string | null;
+};
+
 type ProjectsSectionProps = {
   locale: Locale;
   dict: Dictionary;
   projects: Project[];
+  repoMetaBySlug?: Record<string, RepoMeta | null>;
 };
 
 type FilterValue = "all" | ProjectCategory;
@@ -20,6 +28,7 @@ export function ProjectsSection({
   locale,
   dict,
   projects,
+  repoMetaBySlug,
 }: ProjectsSectionProps) {
   const [filter, setFilter] = useState<FilterValue>("all");
 
@@ -80,7 +89,9 @@ export function ProjectsSection({
       </FadeIn>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects.map((project, index) => (
+        {filteredProjects.map((project, index) => {
+          const repoMeta = repoMetaBySlug?.[project.slug];
+          return (
           <FadeIn key={project.slug} delay={index * 0.06} className="flex">
             <article className="group flex w-full flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-md dark:border-zinc-800/90 dark:bg-zinc-900/50 dark:hover:border-zinc-700">
               <div>
@@ -88,7 +99,11 @@ export function ProjectsSection({
                   <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 font-medium uppercase tracking-wide text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                     {project.category}
                   </span>
-                  <span>{project.year}</span>
+                  <span>
+                    {repoMeta
+                      ? `${repoMeta.language ? `${repoMeta.language} · ` : ""}★ ${repoMeta.stars}`
+                      : project.year}
+                  </span>
                 </div>
 
                 <h3 className="mt-4 text-lg font-semibold tracking-tight text-zinc-900 group-hover:text-blue-600 dark:text-zinc-50 dark:group-hover:text-blue-400">
@@ -134,19 +149,22 @@ export function ProjectsSection({
                   </a>
                 )}
 
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
-                >
-                  <FolderGit2 className="h-3.5 w-3.5" />
-                  {dict.projects.sourceCode}
-                </a>
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                  >
+                    <FolderGit2 className="h-3.5 w-3.5" />
+                    {dict.projects.sourceCode}
+                  </a>
+                )}
               </div>
             </article>
           </FadeIn>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

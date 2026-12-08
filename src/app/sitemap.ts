@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { locales } from "@/i18n/config";
 import { getAllProjects } from "@/data/projects";
+import { getPublishedProjects } from "@/lib/portfolio-admin";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://defry.vercel.app";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getAllProjects();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const projects = await getPublishedProjects(getAllProjects());
 
   const homeRoutes: MetadataRoute.Sitemap = locales.map((locale) => ({
     url: `${siteUrl}/${locale}`,

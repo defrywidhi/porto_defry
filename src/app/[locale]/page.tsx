@@ -5,6 +5,7 @@ import { isValidLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { profile } from "@/data/profile";
 import { getAllProjects } from "@/data/projects";
+import { getPublishedProjects, getRepoMeta } from "@/lib/portfolio-admin";
 import { getGitHubSummary } from "@/lib/github";
 import { FadeIn } from "@/components/FadeIn";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -22,7 +23,14 @@ export default async function LocaleHomePage({
   }
 
   const dict = getDictionary(locale);
-  const projects = getAllProjects();
+  const projects = await getPublishedProjects(getAllProjects());
+  const repoMetaEntries = await Promise.all(
+    projects.map(async (project) => [
+      project.slug,
+      project.repo ? await getRepoMeta(project.repo) : null,
+    ] as const)
+  );
+  const repoMetaBySlug = Object.fromEntries(repoMetaEntries);
   const githubSummary = await getGitHubSummary();
 
   return (
@@ -129,7 +137,12 @@ export default async function LocaleHomePage({
       </section>
 
       {/* Projects Section */}
-      <ProjectsSection locale={locale} dict={dict} projects={projects} />
+      <ProjectsSection
+        locale={locale}
+        dict={dict}
+        projects={projects}
+        repoMetaBySlug={repoMetaBySlug}
+      />
 
       {/* GitHub Activity Section */}
       <GitHubSection dict={dict} summary={githubSummary} />
